@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coffee Rating Application</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>☕ Coffee Rating Application</h1>
+        <p>Vote for Your Favourite Coffee</p>
+    </header>
+
+    <section class="total-box">
+        <h2>Total Votes</h2>
+        <h1>{{ total_votes }}</h1>
+    </section>
+
+    <section class="leader">
+        <h2>🏆 Current Leader</h2>
+
+        {% if leader %}
+            <h3>{{ leader.name }} ☕</h3>
+            <p>{{ leader.votes }} votes</p>
+        {% else %}
+            <p>No votes yet. Be the first to vote!</p>
+        {% endif %}
+    </section>
+
+    <h2 class="section-title">Choose Your Coffee</h2>
+
+    <div class="coffee-list">
+
+        {% for coffee in coffees %}
+
+        <div class="coffee-card">
+
+            <h3>☕ {{ coffee.name }}</h3>
+
+            <p>Votes: {{ coffee.votes }}</p>
+
+            <p>Percentage: {{ coffee.percentage }}%</p>
+
+            <div class="progress">
+                <div class="progress-bar"
+                     style="width: {{ coffee.percentage }}%">
+                </div>
+            </div>
+
+            <form action="{{ url_for('vote', name=coffee.name) }}"
+                  method="POST">
+
+                <button type="submit">Vote Now</button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <section class="leaderboard">
+
+        <h2>🏆 Coffee Leaderboard</h2>
+
+        <table>
+            <tr>
+                <th>Rank</th>
+                <th>Coffee Name</th>
+                <th>Votes</th>
+                <th>Percentage</th>
+            </tr>
+
+            {% for coffee in coffees %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ coffee.name }}</td>
+                <td>{{ coffee.votes }}</td>
+                <td>{{ coffee.percentage }}%</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </section>
+
+    <section class="reset-section">
+
+        <h3>Reset All Votes</h3>
+
+        <p>This will set every coffee vote count to zero.</p>
+
+        <form action="{{ url_for('reset') }}" method="POST"
+              onsubmit="return confirm('Are you sure you want to reset all votes?');">
+
+            <button class="reset-button" type="submit">
+                Reset Votes
+            </button>
+
+        </form>
+
+    </section>
+
+    <footer>
+        <p>Made with ❤️ for Coffee Lovers</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
