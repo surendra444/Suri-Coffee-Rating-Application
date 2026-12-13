@@ -1,0 +1,152 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: #f5eee6;
+    color: #39251f;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    background: #603b2a;
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.total-box {
+    text-align: center;
+    background: white;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+.total-box h1 {
+    color: #75452e;
+}
+
+.leader {
+    text-align: center;
+    background: #f4d9a6;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 12px;
+}
+
+.section-title {
+    text-align: center;
+}
+
+.coffee-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.coffee-card {
+    background: white;
+    text-align: center;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.coffee-card h3 {
+    color: #603b2a;
+}
+
+button {
+    background: #75452e;
+    color: white;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3e261c;
+}
+
+.progress {
+    height: 10px;
+    background: #eee0d3;
+    border-radius: 10px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #a66a42;
+    border-radius: 10px;
+}
+
+.leaderboard {
+    background: white;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.leaderboard h2 {
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #75452e;
+    color: white;
+}
+
+.reset-section {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+}
+
+.reset-button {
+    background: #b52d2d;
+}
+
+.reset-button:hover {
+    background: #811c1c;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}
