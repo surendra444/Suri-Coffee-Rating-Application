@@ -1,6 +1,6 @@
 from flask import Flask, render_template, redirect, url_for
 import sqlite3
-
+import os
 app = Flask(__name__)
 
 DATABASE = "coffee.db"
@@ -112,8 +112,7 @@ def reset():
     conn.close()
 
     return redirect(url_for("home"))
+if __name__ == '__main__':
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
 
-
-if __name__ == "__main__":
-    create_table()
-    app.run(debug=True)
